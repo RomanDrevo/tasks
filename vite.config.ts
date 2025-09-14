@@ -1,7 +1,14 @@
-import { defineConfig } from 'vite'
+// vite.config.ts
+import { defineConfig } from 'vitest/config'   // если используешь vitest
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+    plugins: [react()],
+    test: {
+        globals: true,
+        environment: 'jsdom',                       // фронтовые тесты
+        setupFiles: './src/test/setup.ts',
+        css: true,
+        environmentMatchGlobs: [['**/api/**/*.test.ts', 'node']], // api-тесты
+    },
 })

@@ -1,7 +1,7 @@
 // src/api/client.ts
 import { getToken } from './auth';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5173/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 
 // Универсальная обёртка над fetch
 export async function apiFetch<T>(
