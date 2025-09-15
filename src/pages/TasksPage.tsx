@@ -5,7 +5,7 @@ import { TaskFilters } from '../components/TaskFilters';
 import { TaskForm } from '../components/TaskForm';
 import { TaskTable } from '../components/TaskTable';
 
-export function TasksPage({ auth }: { auth: { logout: () => void } }) {
+const TasksPage = ({ auth }: { auth: { logout: () => void } })=> {
     const {
         data, loading, error,
         query, setQuery,
@@ -19,17 +19,17 @@ export function TasksPage({ auth }: { auth: { logout: () => void } }) {
 
     const titleForPage = useMemo(() => 'Tasks', []);
 
-    async function handleCreate(values: { title: string; description?: string }) {
+    const handleCreate = async (values: { title: string; description?: string })=> {
         await createTask(values);
     }
 
-    async function handleEdit(values: { title: string; description?: string }) {
+    const handleEdit = async (values: { title: string; description?: string }) => {
         if (!editing) return;
         await updateTask(editing.id, values);
         setEditing(null);
     }
 
-    async function handleToggle(id: string) {
+    const handleToggle = async (id: string)=> {
         const t = data.find(x => x.id === id);
         if (!t) return;
         await updateTask(id, { status: t.status === 'done' ? 'pending' : 'done' });
@@ -72,3 +72,5 @@ export function TasksPage({ auth }: { auth: { logout: () => void } }) {
         </div>
     );
 }
+
+export {TasksPage}

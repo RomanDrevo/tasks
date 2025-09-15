@@ -6,7 +6,7 @@
 import type {Task} from '../types/task';
 
 let tasks: Task[] = [
-    { id: '1', title: 'First', description: 'demo', status: 'pending', createdAt: new Date().toISOString() },
+    { id: '1', title: 'Firstr', description: 'demo', status: 'pending', createdAt: new Date().toISOString() },
     { id: '2', title: 'Second', status: 'done', createdAt: new Date(Date.now() - 864e5).toISOString() },
 ];
 
